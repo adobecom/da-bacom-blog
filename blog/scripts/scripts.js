@@ -89,7 +89,8 @@ export async function buildAutoBlocks() {
   const { getMetadata } = await import(`${LIBS}/utils/utils.js`);
   const mainEl = document.querySelector('main');
   const blogV2 = document.querySelector('.blog-header');
-  if (blogV2) return;
+  const forgeBlog = document.querySelector('.forge-blog-header');
+  if (blogV2 || forgeBlog) return;
   try {
     if (getMetadata('publication-date') && !mainEl.querySelector('.article-header')) {
       await buildArticleHeader(mainEl);
