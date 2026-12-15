@@ -232,6 +232,9 @@ export function transformExlLinks(locale, root = document) {
 // Load LCP image immediately
 (function loadLCPImage() {
   const lcpImg = document.querySelector('img');
+  // The C2 AI summary's picture shows only from 1024px (blog-ai-summary.css). Below that it is
+  // never the LCP, and loading it early takes bandwidth from what the title needs.
+  if (lcpImg?.closest('.blog-ai-summary') && !window.matchMedia('(width >= 1024px)').matches) return;
   lcpImg?.removeAttribute('loading');
 }());
 
